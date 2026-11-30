@@ -25,6 +25,9 @@ The [2024 FTW descriptor pilot](docs/descriptor-pilot.md) and
 pilot scripts, configurations, tests and notes are outside the installed wheel.
 Frozen inputs and outputs remain where the pilot recorded them.
 
+See [Next steps](docs/next-steps.md) for the descriptor research, the
+map-comparison study, and the route from a tested study to reusable instructions.
+
 The initial import comes from
 [`agroimpacts/ftw-baselines@ec441f1`](https://github.com/agroimpacts/ftw-baselines/tree/ec441f11b5a7b15c406fc6e5b964b3e9dec4000b)
 and includes the local Zambia–Bahia comparison and guided review sources. See

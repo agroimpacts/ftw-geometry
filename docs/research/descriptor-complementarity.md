@@ -113,6 +113,131 @@ The empty Rwanda window has no field ranks. These comparisons describe
 variation in the pilot; they do not separate size from geography, test changes
 in window scale, or provide confidence intervals.
 
+## Sensitivity to simplifying outlines and filling holes
+
+We remeasured the same assigned fields in their original metric CRSs after
+applying each change separately: per-polygon topology-preserving simplification
+at 2.5, 5 and 10 m, or filling interior rings with area strictly below 20 or
+100 m². This simplification does not preserve shared edges between independently
+processed polygons; the experiment concerns per-field descriptors, not the
+topology or coverage of a remade map. The inputs are the final published
+outlines, so none of the treatments can recover detail already removed in
+production or establish what the original processing changed.
+
+Within each comparison group, ranks use the same paired fields and average
+ranks for ties. The highest and lowest quartiles are defined by percentile
+ranks above 0.75 and at or below 0.25; ties can make these sets smaller or
+larger than a quarter of the group. Size bands are based on baseline area.
+The Bahia diagnostic is summarized separately, and the empty Rwanda window
+has no ranks. For the reviewed examples we also track the signed difference
+between each field's two descriptor ranks within its landscape.
+
+All simplified primary outlines remain valid single polygons with their
+original number of holes. That does not mean the outlines are unchanged:
+field area moves by more than 10% for 103 fields at 2.5 m, 5,238 at 5 m,
+and 23,622 at 10 m. The 20 m² rule has no effect because there are no
+remaining holes that small. The 100 m² rule fills 342 of the 1,602 remaining
+holes, in 231 primary fields (0.39% of the sample). That is a limited change
+to this already-cleaned release, not evidence that hole handling is
+unimportant on raw outlines. Among those 231 fields, median circularity
+increased by 0.040, and 25 lost their narrow-neck flag. The pooled rank
+correlations for the five shape measures below all stayed above 0.999 after
+hole filling.
+
+Simplification had a much larger effect. At 2.5 m, elongation retained 98%
+of its original top-ranked quarter, circularity retained 73%, and the
+hull-perimeter ratio retained 54%. At 5 m, the rank correlation for the
+hull-perimeter ratio was 0.185 among fields under 0.1 ha, compared with
+0.848 among fields of 10 ha or more. Rectangularity and solidity also held
+up much better in the largest size band. After 5 m simplification, about
+58% of primary polygons had solidity numerically equal to one, so a
+distinct highest-solidity quarter is no longer a useful summary there.
+
+| Descriptor | Rank correlation at 2.5 m, pooled | Rank correlation at 5 m, pooled | Median across windows at 5 m | Rank correlation at 10 m, pooled |
+| --- | ---: | ---: | ---: | ---: |
+| Elongation | 0.994 | 0.979 | 0.993 | 0.949 |
+| Rectangularity | 0.970 | 0.904 | 0.972 | 0.803 |
+| Solidity | 0.889 | 0.708 | 0.863 | 0.543 |
+| Circularity | 0.893 | 0.816 | 0.914 | 0.714 |
+| Hull-perimeter ratio | 0.663 | 0.493 | 0.669 | 0.387 |
+
+These are Spearman correlations between each descriptor before and after
+simplification, rather than correlations between different descriptors.
+
+The examples show where the interpretation holds and where it changes.
+The California field `10SFH_0_0-26919` stays extremely elongated (15.75)
+under every treatment, though its rectangularity falls from 0.956 to 0.821
+after 5 m simplification. Bahia's `23LMH_0_0-8444` still has all eleven holes
+after 10 m simplification, and filling holes under 100 m² removes only one,
+reducing its hole boundary from 2,505 to 2,468 m. Its low hull-perimeter
+ratio still reflects substantial extra boundary length. In contrast, the
+Dutch field `31UFT_0_0-2692` has no holes, and 2.5 m simplification raises its
+hull-perimeter ratio from 0.760 to 0.978 and circularity from 0.439 to
+0.729, with almost no change in elongation. For this field, the original
+disagreement between high solidity and a low hull-perimeter ratio depends on
+detail in the exterior outline. Across all 105 selected disagreements,
+the median absolute rank gap fell from 82 percentile points to 66 at 2.5 m,
+60 at 5 m, and 52 at 10 m. None reversed direction at 2.5 m; nine reversed
+at 5 m and eight at 10 m. These counts describe the selected examples,
+not the prevalence of disagreements in the pilot population.
+
+For comparisons between maps, **start with elongation**, and use
+rectangularity alongside it when the field sizes and processing are
+comparable. Solidity, circularity and the hull-perimeter ratio add useful
+detail when reading individual outlines, but compare their distributions
+or extremes only with the processing settings and field-size mix in view.
+In particular, a low hull-perimeter ratio can tell us where a published
+boundary is intricate; its rank is not a stable measure of intrinsic
+landscape complexity across differently simplified maps.
+
+## How much does the part of the landscape we sample matter?
+
+The center of a site often gives a similar picture to the whole 10 km window,
+but it can miss important local variation. Across the 20 sites with mapped fields
+in both extents, the median field area in one extent was typically 1.11 times
+that in the other (larger divided by smaller). In `bahia_41_861`, however, the
+median was 2.02 ha in the full window and 12.65 ha in the center. The northwest
+quadrant had a median of 100.47 ha across 21 fields; the southwest quadrant
+had a median of 0.68 ha across 39 fields. The center's shift toward larger
+fields captures only part of a heterogeneous site.
+
+Counts and shape can also tell different stories. In `cambodia_47_121`, the
+northwest and northeast quadrants held 5,672 and 1,258 mapped fields, respectively,
+despite having the same area. Across all four quadrants, median field area was
+0.20–0.25 ha and median rectangularity was 0.802–0.824. In this case, a quadrant
+captures broadly similar field sizes and shapes while giving a very different
+impression of how densely the map is populated with fields.
+
+| Measure | Typical center-to-full change | Typical within-site quadrant range | Landscape pairs that kept their ordering |
+| --- | ---: | ---: | ---: |
+| Mapped field density, fields/km² | 1.13 | 4.84 | 19 of 21 |
+| Median field area, ha | 1.11× | 0.68 | 18 of 21 |
+| Median elongation | 0.048 | 0.336 | 12 of 21 |
+| Median rectangularity | 0.006 | 0.046 | 14 of 21 |
+| Median circularity | 0.012 | 0.051 | 13 of 21 |
+| Median hull-perimeter ratio | 0.006 | 0.037 | 12 of 21 |
+| Median solidity | 0.004 | 0.018 | 8 of 21 |
+
+The changes and ranges are medians across sites. The center-to-full change
+is absolute, except for field area, which uses a fold change. Density includes
+empty squares as zero; field descriptors are undefined there. For the last
+column, each landscape is represented by the median of its available site
+values, so a site with 12,000 fields does not outweigh a site with 120.
+An ordering counts as stable only if the difference has the same nonzero
+sign at both extents, with all sites included and after omitting each site
+in either landscape in turn. For example, the sampled Cambodian sites
+consistently had smaller and less elongated mapped fields than the Dutch
+sites. In contrast, Bahia's sampled field sizes ranked below California's
+using the full sites (3.65 versus 6.49 ha), but above them using the centers
+(12.65 versus 5.94 ha).
+
+The Rwanda site with no mapped fields remains in the counts, and another
+Rwanda center has only two fields. These are descriptive checks on the
+existing sites, not independent landscape replicates or estimates of accuracy.
+**Field size and mapped density gave the most repeatable landscape contrasts
+in this pilot.** Elongation was robust to simplifying individual polygons,
+but that does not make its landscape ranking robust to the locations sampled.
+
 ## Artifacts and validation
 
 Canonical directory:
@@ -131,6 +256,39 @@ disagreement index and all 28 fields stored in single-component MultiPolygon
 containers were remeasured in the standalone package. Their saved schema-3
 values reproduced exactly.
 
+The preprocessing comparison is in `preprocessing-sensitivity-2024-v1/` under
+the pilot root. It contains per-field values, change and rank summaries by
+window and baseline size, and a separate table for the 105 reviewed descriptor
+pairs. All 59,350 primary fields and 69 separate diagnostic fields were
+measurable in every run. Baseline primary values and the original review ranks
+were checked against the frozen tables. A separate calculation verified the
+input and output hashes, pooled rank correlations, geometry validity, and
+hole counts. Reproduce the run in a fresh sibling directory:
+
+```sh
+pilot=~/working/ftw/metrics/descriptor-pilot/ftw2e-descriptor-pilot-v1
+uv run --locked python -m research.geometry.analyze_preprocessing_sensitivity \
+  "$pilot/descriptor-review-2024" "$pilot/disagreement-review-2024" \
+  --out-dir "$pilot/preprocessing-sensitivity-2024-rerun"
+```
+
+The within-window comparison is in `window-scale-2024-v1/` under the pilot
+root. It records 126 square summaries (one full window, one central square and
+four quadrants per site), 59,350 field assignments, and the landscape contrasts
+with and without each site. Fields are assigned with representative points in
+the original metric CRS; points on a shared quadrant edge go east or north,
+and the center includes its boundary. The central square overlaps the
+quadrants and is a separate comparison. Field outlines and their existing
+descriptors are unchanged. We independently reproduced assignments from the
+original extracts and retrieval audits, and medians from the frozen primary
+descriptor table.
+
+```sh
+uv run --locked python -m research.geometry.analyze_window_scale \
+  "$pilot/descriptor-review-2024" "$pilot/polygon-review-2024" \
+  --out-dir "$pilot/window-scale-2024-rerun"
+```
+
 An earlier `complementarity-2024/` pass is preserved but superseded: logarithmic
 rounding introduced tiny artificial rank ties (maximum Spearman difference about
 0.000003). The canonical pass reuses raw ranks for monotonic transforms. Raw
@@ -141,16 +299,14 @@ SciPy pooled/all-landscape reference associations, rank invariance and PCA varia
 sums. The geometry suite passes 66 tests, including PCA orthonormality, constant
 feature and insufficient-row checks.
 
-## Outstanding
-
-The next check is whether the same fields continue to rank differently after
-controlled changes to their outlines, especially simplification and hole
-handling. That matters most for the perimeter-based measures. Alternative
-window scales and spatial-block uncertainty remain open. Regional gap, density
-and coverage, reference accuracy and Chamfer are separate analyses.
-
 The bounded-sample correlation tool documented in the general geometry guide was
 not used here: it requires a common metric CRS and block settings. This pilot's
 zone-specific CRSs and deliberately inference-free first pass instead use the
 full-table descriptive entry points `analyze_descriptor_pilot` and
 `report_descriptor_pilot`. See the [pilot specification](../descriptor-pilot.md).
+
+## Next steps
+
+The [research and map-comparison plan](../next-steps.md) explains how these
+findings inform the next study and how the tested procedure will become a
+reusable workflow.

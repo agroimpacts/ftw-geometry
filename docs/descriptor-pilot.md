@@ -371,9 +371,12 @@ The pivot diagnostic is excluded. All fields are used, with no spatial confidenc
 intervals, significance tests or raw-orientation correlations. Reproduce with
 `python -m research.geometry.analyze_descriptor_pilot DESCRIPTOR_DIR --out_dir NEW_DIR`,
 then `python -m research.geometry.report_descriptor_pilot NEW_DIR --descriptor_dir DESCRIPTOR_DIR`.
-The report now interprets selected disagreement examples and compares
-associations across windows and size bands. Preprocessing sensitivity,
-alternative window scales and spatial uncertainty remain open.
+The report interprets selected disagreement examples, compares associations
+across windows and size bands, and measures sensitivity to additional
+simplification and hole filling. It also compares the full 10 km windows to
+their 5 km centers and quadrants and checks landscape contrasts by leaving out
+one site at a time. Larger extents and spatial uncertainty remain open.
+See [Next steps](next-steps.md) for the follow-on research and map comparison.
 
 ### Regional landscape profiles
 
